@@ -1,0 +1,4 @@
+nanoemoji==0.16.0
+picosvg==0.23.0
+pillow
+numpy

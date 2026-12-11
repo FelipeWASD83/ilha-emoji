@@ -1,0 +1,6 @@
+nanoemoji==0.16.0
+picosvg==0.23.0
+fonttools==4.69.1
+uharfbuzz==0.57.0
+pillow
+numpy

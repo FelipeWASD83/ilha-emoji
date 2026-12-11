@@ -1,0 +1,10 @@
+# build output
+target/
+build/
+dist/
+.venv/
+__pycache__/
+*.pyc
+*.zip
+# local notes, never published
+*.local.*

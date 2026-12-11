@@ -1,0 +1,41 @@
+DirectWrite COLRv1 (DrawTextLayout) vs SVG source (resvg), 160 px box
+diff = |RGB| per pixel, 0..255, where both are opaque and >= 3 px from a colour edge
+emoji         set   mean    p99    >24 (%)
+1f602         A     1.74    7.0     0.00
+2764          A     1.21    8.0     0.00
+1f44d         A     1.10    4.0     0.00
+1f44d_1f3fd   A     1.20    4.0     0.00
+1f525         A     0.59    4.0     0.00
+1f436         A     0.89    4.0     0.00
+1f602         B     0.35    2.0     0.00
+2764          B     0.23    1.0     0.00
+1f44d         B     0.53    2.0     0.00
+1f44d_1f3fd   B     0.62    2.0     0.00
+1f525         B     0.27    1.0     0.00
+1f436         B     0.25    2.0     0.00
+
+DrawTextLayout vs explicit TranslateColorGlyphRun + DrawPaintGlyphRun:
+  light A 160  max diff   0
+  light A 64   max diff   0
+  light A text max diff   0
+  light B 160  max diff   0
+  light B 64   max diff   0
+  light B text max diff   0
+  light S 160  max diff   0
+  light S 64   max diff   0
+  light S text max diff   0
+  dark  A 160  max diff   0
+  dark  A 64   max diff   0
+  dark  A text max diff   0
+  dark  B 160  max diff   0
+  dark  B 64   max diff   0
+  dark  B text max diff   0
+  dark  S 160  max diff   0
+  dark  S 64   max diff   0
+  dark  S text max diff   0
+
+glyph image formats DirectWrite returned (v1 jobs):
+  #paint_feature_level 2
+  set A: colr1-paint, mono
+  set B: colr1-paint, mono
+  set S: colr1-paint, mono
