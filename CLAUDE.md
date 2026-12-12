@@ -15,8 +15,10 @@ volta ao original. Família da Ilha e do Desktop Glow. Código em inglês; conve
 - **Teto de CPU**: build e teste pesado por `python tools/run_capped.py --cpu 20 -- <comando>` e `cargo -j 2`: o build não
   pode tomar o processador inteiro.
 - `amostra/` é histórico (o teste de estilo de antes do projeto): não apagar.
-- Desktop Glow: o app entra lá (como o Gear Hub: zip de release, escolher na tela, desinstalar volta ao original)
-  **só depois de o app instalado ser aprovado**.
+- Desktop Glow: o app entra lá desde a 1.7.0 dele (11/12/2026): zip de release pelo `ferramentas\publicar-versao.ps1
+  -SoGerar`, escolher na tela, `apply` no fim se a opção estiver ligada e `revert` antes de desinstalar. Mudar a CLI
+  (`status --json`, `apply`, `revert`, códigos de saída, `--quit`), a pasta de instalação ou o nome do atalho quebra
+  o instalador de lá.
 
 ## Como funciona
 
