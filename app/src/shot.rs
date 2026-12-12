@@ -1,4 +1,5 @@
-//! `--screenshot <folder> [--lang pt|en] [--size 3440x1440] [--scale 1] [--import font.ttf] [--name file.png]`:
+//! `--screenshot <folder> [--lang pt|en] [--size 3440x1440] [--scale 1] [--import font.ttf] [--now-font font.ttf]
+//! [--name file.png]`:
 //! draws the window's frame off-screen, with the real state (read only), and saves a PNG. No window opens and nothing
 //! in Windows changes.
 
@@ -22,6 +23,14 @@ pub fn main(args: &[String]) -> i32 {
     };
     g.set_scale(scale);
     let mut app = App::new(g, lang);
+    if let Some(p) = get("--now-font") {
+        let font = std::fs::read(&p).ok().and_then(|d| crate::fontinfo::load_mem(&app.g.dw, &d).ok());
+        let Some(font) = font else {
+            eprintln!("--now-font: could not read {p}");
+            return 1;
+        };
+        app.now_font = Some(font);
+    }
     if let Some(p) = get("--import") {
         app.imported_file(Some(PathBuf::from(p)));
     }

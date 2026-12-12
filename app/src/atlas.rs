@@ -22,8 +22,7 @@ pub struct Pictures {
     pub grid: Vec<Vec<u8>>,
 }
 
-pub fn render(g: &Gfx, big: &[&str], grid: &[&str]) -> Option<Pictures> {
-    let face = Face::System(crate::merge::FAMILY);
+pub fn render(g: &Gfx, face: Face, big: &[&str], grid: &[&str]) -> Option<Pictures> {
     let one = |e: &str, px: u32| -> Option<Vec<u8>> {
         let c = cell(px);
         let target = g.offscreen_px(c, c).ok()?;
@@ -76,7 +75,7 @@ pub fn load(data: &[u8]) -> Option<Pictures> {
 pub fn main(args: &[String]) -> i32 {
     let Some(out) = args.first() else { return 2 };
     let Ok(g) = Gfx::new() else { return 1 };
-    match render(&g, crate::ui::BIG, crate::ui::GRID) {
+    match render(&g, Face::System(crate::merge::FAMILY), crate::ui::BIG, crate::ui::GRID) {
         Some(p) => {
             if std::fs::write(out, save(&p)).is_ok() {
                 0

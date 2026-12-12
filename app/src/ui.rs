@@ -105,6 +105,9 @@ pub struct App {
     /// those pictures at the size the window shows them now
     now_bmp: std::cell::RefCell<Option<atlas::Bitmaps>>,
     atlas_pending: bool,
+    /// screenshots only (`--now-font`): draws the "Now" card with this font instead of the installed one, so a
+    /// picture of the app never shows an emoji font that someone put in place of Segoe UI Emoji
+    pub now_font: Option<MemFont>,
 }
 
 /// Window notifier: the window module sets this to wake the UI thread when a worker is done.
@@ -141,6 +144,7 @@ impl App {
             now_pics: None,
             now_bmp: Default::default(),
             atlas_pending: false,
+            now_font: None,
         };
         if let Some(p) = app.settings.imported.clone() {
             if app.load_import(&p).is_err() {
@@ -224,7 +228,11 @@ impl App {
 
     /// Screenshots: the same pictures, drawn in this process.
     pub fn atlas_here(&mut self) {
-        self.now_pics = atlas::render(&self.g, BIG, GRID);
+        let face = match &self.now_font {
+            Some(m) => Face::Mem(m),
+            None => Face::System(crate::merge::FAMILY),
+        };
+        self.now_pics = atlas::render(&self.g, face, BIG, GRID);
         self.now_bmp.replace(None);
     }
 
@@ -554,7 +562,10 @@ impl App {
         let cards_h = (notes_y - 18.0 - cards_y).max(120.0);
         let gap = 20.0;
         let card_w = (cw - gap) / 2.0;
-        let now_face = Face::System(crate::merge::FAMILY);
+        let now_face = match &self.now_font {
+            Some(m) => Face::Mem(m),
+            None => Face::System(crate::merge::FAMILY),
+        };
         let now_name = match &self.status {
             Ok(s) => match &s.active_file {
                 Some(f) => format!("{} ({})", t(l, K::NowFont), f.to_lowercase()),
